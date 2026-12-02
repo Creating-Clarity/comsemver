@@ -1,0 +1,559 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+<!-- 2026-06-03 Wed 16:02 -->
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Commercial Semantic Versioning</title>
+<meta name="author" content="David Mizon" />
+<meta name="generator" content="Org Mode" />
+<style type="text/css">
+  #content { max-width: 60em; margin: auto; }
+  .title  { text-align: center;
+             margin-bottom: .2em; }
+  .subtitle { text-align: center;
+              font-size: medium;
+              font-weight: bold;
+              margin-top:0; }
+  .todo   { font-family: monospace; color: red; }
+  .done   { font-family: monospace; color: green; }
+  .priority { font-family: monospace; color: orange; }
+  .tag    { background-color: #eee; font-family: monospace;
+            padding: 2px; font-size: 80%; font-weight: normal; }
+  .timestamp { color: #bebebe; }
+  .timestamp-kwd { color: #5f9ea0; }
+  .org-right  { margin-left: auto; margin-right: 0px;  text-align: right; }
+  .org-left   { margin-left: 0px;  margin-right: auto; text-align: left; }
+  .org-center { margin-left: auto; margin-right: auto; text-align: center; }
+  .underline { text-decoration: underline; }
+  #postamble p, #preamble p { font-size: 90%; margin: .2em; }
+  p.verse { margin-left: 3%; }
+  pre {
+    border: 1px solid #e6e6e6;
+    border-radius: 3px;
+    background-color: #f2f2f2;
+    padding: 8pt;
+    font-family: monospace;
+    overflow: auto;
+    margin: 1.2em;
+  }
+  pre.src {
+    position: relative;
+    overflow: auto;
+  }
+  pre.src:before {
+    display: none;
+    position: absolute;
+    top: -8px;
+    right: 12px;
+    padding: 3px;
+    color: #555;
+    background-color: #f2f2f299;
+  }
+  pre.src:hover:before { display: inline; margin-top: 14px;}
+  /* Languages per Org manual */
+  pre.src-asymptote:before { content: 'Asymptote'; }
+  pre.src-awk:before { content: 'Awk'; }
+  pre.src-authinfo::before { content: 'Authinfo'; }
+  pre.src-C:before { content: 'C'; }
+  /* pre.src-C++ doesn't work in CSS */
+  pre.src-clojure:before { content: 'Clojure'; }
+  pre.src-css:before { content: 'CSS'; }
+  pre.src-D:before { content: 'D'; }
+  pre.src-ditaa:before { content: 'ditaa'; }
+  pre.src-dot:before { content: 'Graphviz'; }
+  pre.src-calc:before { content: 'Emacs Calc'; }
+  pre.src-emacs-lisp:before { content: 'Emacs Lisp'; }
+  pre.src-fortran:before { content: 'Fortran'; }
+  pre.src-gnuplot:before { content: 'gnuplot'; }
+  pre.src-haskell:before { content: 'Haskell'; }
+  pre.src-hledger:before { content: 'hledger'; }
+  pre.src-java:before { content: 'Java'; }
+  pre.src-js:before { content: 'Javascript'; }
+  pre.src-latex:before { content: 'LaTeX'; }
+  pre.src-ledger:before { content: 'Ledger'; }
+  pre.src-lisp:before { content: 'Lisp'; }
+  pre.src-lilypond:before { content: 'Lilypond'; }
+  pre.src-lua:before { content: 'Lua'; }
+  pre.src-matlab:before { content: 'MATLAB'; }
+  pre.src-mscgen:before { content: 'Mscgen'; }
+  pre.src-ocaml:before { content: 'Objective Caml'; }
+  pre.src-octave:before { content: 'Octave'; }
+  pre.src-org:before { content: 'Org mode'; }
+  pre.src-oz:before { content: 'OZ'; }
+  pre.src-plantuml:before { content: 'Plantuml'; }
+  pre.src-processing:before { content: 'Processing.js'; }
+  pre.src-python:before { content: 'Python'; }
+  pre.src-R:before { content: 'R'; }
+  pre.src-ruby:before { content: 'Ruby'; }
+  pre.src-sass:before { content: 'Sass'; }
+  pre.src-scheme:before { content: 'Scheme'; }
+  pre.src-screen:before { content: 'Gnu Screen'; }
+  pre.src-sed:before { content: 'Sed'; }
+  pre.src-sh:before { content: 'shell'; }
+  pre.src-sql:before { content: 'SQL'; }
+  pre.src-sqlite:before { content: 'SQLite'; }
+  /* additional languages in org.el's org-babel-load-languages alist */
+  pre.src-forth:before { content: 'Forth'; }
+  pre.src-io:before { content: 'IO'; }
+  pre.src-J:before { content: 'J'; }
+  pre.src-makefile:before { content: 'Makefile'; }
+  pre.src-maxima:before { content: 'Maxima'; }
+  pre.src-perl:before { content: 'Perl'; }
+  pre.src-picolisp:before { content: 'Pico Lisp'; }
+  pre.src-scala:before { content: 'Scala'; }
+  pre.src-shell:before { content: 'Shell Script'; }
+  pre.src-ebnf2ps:before { content: 'ebfn2ps'; }
+  /* additional language identifiers per "defun org-babel-execute"
+       in ob-*.el */
+  pre.src-cpp:before  { content: 'C++'; }
+  pre.src-abc:before  { content: 'ABC'; }
+  pre.src-coq:before  { content: 'Coq'; }
+  pre.src-groovy:before  { content: 'Groovy'; }
+  /* additional language identifiers from org-babel-shell-names in
+     ob-shell.el: ob-shell is the only babel language using a lambda to put
+     the execution function name together. */
+  pre.src-bash:before  { content: 'bash'; }
+  pre.src-csh:before  { content: 'csh'; }
+  pre.src-ash:before  { content: 'ash'; }
+  pre.src-dash:before  { content: 'dash'; }
+  pre.src-ksh:before  { content: 'ksh'; }
+  pre.src-mksh:before  { content: 'mksh'; }
+  pre.src-posh:before  { content: 'posh'; }
+  /* Additional Emacs modes also supported by the LaTeX listings package */
+  pre.src-ada:before { content: 'Ada'; }
+  pre.src-asm:before { content: 'Assembler'; }
+  pre.src-caml:before { content: 'Caml'; }
+  pre.src-delphi:before { content: 'Delphi'; }
+  pre.src-html:before { content: 'HTML'; }
+  pre.src-idl:before { content: 'IDL'; }
+  pre.src-mercury:before { content: 'Mercury'; }
+  pre.src-metapost:before { content: 'MetaPost'; }
+  pre.src-modula-2:before { content: 'Modula-2'; }
+  pre.src-pascal:before { content: 'Pascal'; }
+  pre.src-ps:before { content: 'PostScript'; }
+  pre.src-prolog:before { content: 'Prolog'; }
+  pre.src-simula:before { content: 'Simula'; }
+  pre.src-tcl:before { content: 'tcl'; }
+  pre.src-tex:before { content: 'TeX'; }
+  pre.src-plain-tex:before { content: 'Plain TeX'; }
+  pre.src-verilog:before { content: 'Verilog'; }
+  pre.src-vhdl:before { content: 'VHDL'; }
+  pre.src-xml:before { content: 'XML'; }
+  pre.src-nxml:before { content: 'XML'; }
+  /* add a generic configuration mode; LaTeX export needs an additional
+     (add-to-list 'org-latex-listings-langs '(conf " ")) in .emacs */
+  pre.src-conf:before { content: 'Configuration File'; }
+
+  table { border-collapse:collapse; }
+  caption.t-above { caption-side: top; }
+  caption.t-bottom { caption-side: bottom; }
+  td, th { vertical-align:top;  }
+  th.org-right  { text-align: center;  }
+  th.org-left   { text-align: center;   }
+  th.org-center { text-align: center; }
+  td.org-right  { text-align: right;  }
+  td.org-left   { text-align: left;   }
+  td.org-center { text-align: center; }
+  dt { font-weight: bold; }
+  .footpara { display: inline; }
+  .footdef  { margin-bottom: 1em; }
+  .figure { padding: 1em; }
+  .figure p { text-align: center; }
+  .equation-container {
+    display: table;
+    text-align: center;
+    width: 100%;
+  }
+  .equation {
+    vertical-align: middle;
+  }
+  .equation-label {
+    display: table-cell;
+    text-align: right;
+    vertical-align: middle;
+  }
+  .inlinetask {
+    padding: 10px;
+    border: 2px solid gray;
+    margin: 10px;
+    background: #ffffcc;
+  }
+  #org-div-home-and-up
+   { text-align: right; font-size: 70%; white-space: nowrap; }
+  textarea { overflow-x: auto; }
+  .linenr { font-size: smaller }
+  .code-highlighted { background-color: #ffff00; }
+  .org-info-js_info-navigation { border-style: none; }
+  #org-info-js_console-label
+    { font-size: 10px; font-weight: bold; white-space: nowrap; }
+  .org-info-js_search-highlight
+    { background-color: #ffff00; color: #000000; font-weight: bold; }
+  .org-svg { }
+</style>
+</head>
+<body>
+<div id="content" class="content">
+<h1 class="title">Commercial Semantic Versioning</h1>
+<div id="table-of-contents" role="doc-toc">
+<h2>Table of Contents</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#orge04a9f1">1. Introduction</a></li>
+<li><a href="#orgc47d9a4">2. Definitions</a></li>
+<li><a href="#orgea914a0">3. Specification</a>
+<ul>
+<li><a href="#org6d71990">3.1. Scope</a></li>
+<li><a href="#orgf3d68cb">3.2. Version Numbers</a></li>
+<li><a href="#org9e8a52d">3.3. Managing Version Numbers</a></li>
+<li><a href="#orge7f9783">3.4. Changing Version Numbers</a></li>
+<li><a href="#orgb706b6b">3.5. Governing Version Number Changes</a></li>
+<li><a href="#org2977294">3.6. Pre-Release Identifiers</a></li>
+<li><a href="#org3f67bbd">3.7. Metadata</a></li>
+<li><a href="#org29d16fb">3.8. Precedence</a></li>
+<li><a href="#orgcb5389d">3.9. Dependency Manifests</a></li>
+</ul>
+</li>
+<li><a href="#org93b1fc3">4. Examples</a>
+<ul>
+<li><a href="#orgbf9685f">4.1. Major Changes</a></li>
+<li><a href="#org55a040d">4.2. Minor Changes</a></li>
+<li><a href="#org3b670ab">4.3. Patch Changes</a></li>
+<li><a href="#org09b8e89">4.4. Fundamental Purposes</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orge04a9f1" class="outline-2">
+<h2 id="orge04a9f1"><span class="section-number-2">1.</span> Introduction</h2>
+<div class="outline-text-2" id="text-1">
+<p>
+A compatibility and dependency standard for commercial documents.
+</p>
+
+<p>
+We call this system “Semantic Versioning.” Under this scheme, version numbers and the way they change convey meaning about the underlying code and what has been modified from one version to the next.
+</p>
+
+<p>
+Reliability rather than compatibility as the core principle.
+Packages cannot be more reliable than their least reliable dependency.
+Assured Content as the thing being versioned.
+Fundamental Purpose as the equivalent of a public API.
+</p>
+</div>
+</div>
+<div id="outline-container-orgc47d9a4" class="outline-2">
+<h2 id="orgc47d9a4"><span class="section-number-2">2.</span> Definitions</h2>
+<div class="outline-text-2" id="text-2">
+<dl class="org-dl">
+<dt>Controlled Artefact</dt><dd>Either a Controlled Document or Controlled Package.</dd>
+<dt>Controlled Document</dt><dd>A single document that is being managed under ComSemVer and assigned a unique ComSemVer version.</dd>
+<dt>Controlled Package</dt><dd>A collection of Controlled Documents assembled and managed as a single Controlled Artefact.</dd>
+<dt>Major Version</dt><dd></dd>
+
+<dt>Minor Version</dt><dd></dd>
+
+<dt>Patch Version</dt><dd>makes changes to any content within the Controlled Artefact that are not Assured Content.</dd>
+<dt>Reliability State (RS)</dt><dd>The state of a Controlled Artefact that indicates whether its Assured Content may reasonably be relied upon as an accurate representation of that version of the Controlled Artefact. The RS of a Controlled Artefact is expressed as being either:
+<ul class="org-ul">
+<li><b>Assured</b> - the Controlled Artefact has been subject to the Controlled Artefact's defined review and approval process. It indicates the Controlled Artefact as a stable representation of its Assured Content. Assured Controlled Artefacts are suitable for use as dependencies in other Controlled Artefacts, briefings, and decision-making processes. Any version 1.x.x or higher is deemed Assured.</li>
+<li><b>Developmental</b> - the Controlled Artefact remains under development and may still be subject to drafting, approval, and agreement. Developmental Controlled Artefacts SHOULD NOT be relied upon as a dependency in further documents, briefings, or decision making processes. Any version 0.x.x is deemed Developmental.</li>
+</ul></dd>
+<dt>Assured Content</dt><dd>The content that materially supports the Fundamental Purpose of a Controlled Artefact.</dd>
+<dt>Fundamental Purpose</dt><dd>The defined purpose for which one or more parties creates a Controlled Artefact e.g. a contract, presentation deck, report, procurement pack.</dd>
+</dl>
+
+<p>
+The key words “MUST”, “MUST NOT”, “REQUIRED”, “SHALL”, “SHALL NOT”, “SHOULD”, “SHOULD NOT”, “RECOMMENDED”, “MAY”, and “OPTIONAL” in this document are to be interpreted as described in RFC 2119.
+</p>
+</div>
+</div>
+<div id="outline-container-orgea914a0" class="outline-2">
+<h2 id="orgea914a0"><span class="section-number-2">3.</span> Specification</h2>
+<div class="outline-text-2" id="text-3">
+</div>
+<div id="outline-container-org6d71990" class="outline-3">
+<h3 id="org6d71990"><span class="section-number-3">3.1.</span> Scope</h3>
+<div class="outline-text-3" id="text-3-1">
+<ol class="org-ol">
+<li>A normal version number can be applied to both a Controlled Document or a Controlled Package.</li>
+<li>Controlled Package versions operate independently of their constituent Controlled Documents' versions i.e. both a Controlled Package and its underlying Controlled Documents have their own scope-specific ComSemVer versions.</li>
+<li>A Controlled Document has no dependencies (all relevant source material is included in the document). It's ComSemVer scope is itself only.</li>
+<li>A Controlled Package's scope are all Controlled Documents that make up its Information Dependency Assurance (IDA).</li>
+<li>All Controlled Documents within a Controlled Package MUST be subject to ComSemVer version control. Documents already under exisiting version control e.g. Supplier internal versioning, should be assigned a separate ComSemVer version specific to the Controlled Package's scope.</li>
+<li>All Controlled Documents within a Controlled Package MUST be relevant to the Controlled Package's Fundamental Purpose.</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-orgf3d68cb" class="outline-3">
+<h3 id="orgf3d68cb"><span class="section-number-3">3.2.</span> Version Numbers</h3>
+<div class="outline-text-3" id="text-3-2">
+<ol class="org-ol">
+<li>A normal version number MUST take the form X.Y.Z-pre+meta where:
+<ul class="org-ul">
+<li>X, Y, and Z MUST be non-negative integers</li>
+<li>MUST NOT contain leading zeroes.</li>
+<li>"X" is the Major Version.</li>
+<li>"Y" is the Minor Version.</li>
+<li>"Z" is the Patch Version.</li>
+<li>"-" MUST be the defined separtor between the version number and pre-release tag.</li>
+<li>"pre" is the pre-release tag.</li>
+<li>"+" MUST be the defined separator between the pre-release tag and any metadata tags.</li>
+<li>"." MUST be used as the defined separator between version number, pre-release tags, and metadata items.</li>
+</ul></li>
+<li>Each element in a version number MUST increase numerically. For instance: 1.9.0 -&gt; 1.10.0 -&gt; 1.11.0.</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-org9e8a52d" class="outline-3">
+<h3 id="org9e8a52d"><span class="section-number-3">3.3.</span> Managing Version Numbers</h3>
+<div class="outline-text-3" id="text-3-3">
+<ol class="org-ol">
+<li>Once a Controlled Document version has been signed, approved, issued, or executed, its contents and the contents of any referenced, linked, appended, which construe its Document Dependency Manifest must not be altered. Any change must result in a new version identifier, even where the change is non-substantive.</li>
+<li>Major version zero (0.y.z) is for initial development. Anything MAY change at any time. The IDA SHOULD NOT be considered stable and reliable.</li>
+<li>Version 1.0.0 defines the inital stable and agreed IDA. It represents the first approved version of a Controlled Document or Package. The way in which the version number is incremented after this release is dependent on the development of and changes to the IDA.</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-orge7f9783" class="outline-3">
+<h3 id="orge7f9783"><span class="section-number-3">3.4.</span> Changing Version Numbers</h3>
+<div class="outline-text-3" id="text-3-4">
+<ol class="org-ol">
+<li>Patch version Z (x.y.Z | x &gt; 0) MUST be incremented if only backward compatible alterations are introduced but MUST NOT materially alter the intent or meaning of any Assured Content such that the IDA becomes unreliable for any external dependents (documents relying on the Controlled Document or Package). Examples of Patch changes are provided below.</li>
+<li>Minor version Y (x.Y.z | x &gt; 0) MUST be incremented if new backward compatible alterations to any Assured Content are introduced that impact the reliability of the IDA on dependent Controlled Documents or Packages i.e. alterations that align to the principle, spirit, or materiality of exisiting Assured Content but which improve, clarify, or provide further detail to it. It MUST be incremented if any Assured Content is being deprecated or removed.  It MAY include patch level changes. Patch version MUST be reset to 0 when minor version is incremented. Examples of Minor changes are provided below.</li>
+<li>Major version X (X.y.z | X &gt; 0) MUST be incremented if any material and commercially incompatible changes are introduced to any Assured Content or where . It MAY also include Minor and Patch level changes. Patch and Minor versions MUST be reset to 0 when major version is incremented.</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-orgb706b6b" class="outline-3">
+<h3 id="orgb706b6b"><span class="section-number-3">3.5.</span> Governing Version Number Changes</h3>
+<div class="outline-text-3" id="text-3-5">
+<ol class="org-ol">
+<li>Users of ComSemVer MUST define and, where applicable, agree with any other parties, the approval and governance processes appropriate to the Fundamental Purpose of the Controlled Artefact. For the avoidance of doubt, ComSemVer does not define commercial, legal, technical, or organisational approval processes. ComSemVer is a semantic version numbering system that communicates the Reliability State and change significance of Controlled Artefacts.</li>
+<li>Patch version increments MAY require additional governance and commercial processes to formalise changes for any legally binding agreement e.g. a contract, subject to the terms of agreement between parties.</li>
+<li>Minor version increments SHOULD require additional governance and commercial processes to formalise changes for any legally binding agreement e.g. a contract, subject to the terms of agreement between parties.</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-org2977294" class="outline-3">
+<h3 id="org2977294"><span class="section-number-3">3.6.</span> Pre-Release Identifiers</h3>
+<div class="outline-text-3" id="text-3-6">
+<ol class="org-ol">
+<li>A pre-release identifier MAY be used to highlight an additional status of a Controlled Artefact during its development and prior to the creation of a new version.</li>
+<li>Pre-release identifiers are intended to be for operational management of Controlled Artefacts and not as a means of reliable version control.</li>
+<li>A pre-release version MAY be denoted by appending a hyphen and a series of dot separated identifiers immediately following the patch version.</li>
+<li>Identifiers MUST comprise only ASCII alphanumerics and hyphens [0-9A-Za-z-].</li>
+<li>Identifiers MUST NOT be empty.</li>
+<li>Numeric identifiers MUST NOT include leading zeroes.</li>
+<li>Pre-release versions have a lower precedence than the associated normal version.</li>
+<li>A pre-release version indicates that the version is unstable and might not maintain the RS of its associated normal version. Examples: 1.0.0-alpha, 1.0.0-alpha.1, 1.0.0-0.3.7, 1.0.0-x.7.z.92, 1.0.0-x-y-z.&#x2013;.</li>
+<li>The following pre-release identifiers are available in ComSemVer:
+<dl class="org-dl">
+<dt>draft/DRAFT</dt><dd>the document is currently in draft and a new version hasn't been agreed between the parties.</dd>
+<dt>review/REVIEW</dt><dd>ready for legal Review.</dd>
+<dt>lock/LOCK</dt><dd>the document should not be altered while other documents are being drafted to ensure conflicts are minimised. This stops having to create a manifest for each Controlled Document in a Controlled Package (where every document is dependent on every other document).</dd>
+</dl></li>
+</ol>
+</div>
+</div>
+<div id="outline-container-org3f67bbd" class="outline-3">
+<h3 id="org3f67bbd"><span class="section-number-3">3.7.</span> Metadata</h3>
+<div class="outline-text-3" id="text-3-7">
+<ol class="org-ol">
+<li>Controlled Artefact metadata MAY be denoted by appending a plus sign ("+") and a series of dot (".") separated identifiers immediately following the patch or pre-release version.</li>
+<li>Identifiers MUST comprise only ASCII alphanumerics and hyphens [0-9A-Za-z-].</li>
+<li>Identifiers MUST NOT be empty.</li>
+<li>Metadata MUST be ignored when determining version precedence. Thus two versions that differ only in the build metadata, have the same precedence. Examples: 1.0.0-alpha+001, 1.0.0+20130313144700, 1.0.0-beta+exp.sha.5114f85, 1.0.0+21AF26D3-&#x2014;117B344092BD.</li>
+<li>The following metadata items are available in ComSemVer:
+<dl class="org-dl">
+<dt>Date Code</dt><dd>202606031130</dd>
+<dt>ID</dt><dd>OHFT ADV - a short code representing the party that has made the changes</dd>
+<dt>Commit ID</dt><dd>if using Git</dd>
+</dl></li>
+</ol>
+</div>
+</div>
+<div id="outline-container-org29d16fb" class="outline-3">
+<h3 id="org29d16fb"><span class="section-number-3">3.8.</span> Precedence</h3>
+<div class="outline-text-3" id="text-3-8">
+<ol class="org-ol">
+<li>Precedence refers to how versions are compared to each other when ordered.</li>
+<li>Precedence MUST be calculated by separating the version into major, minor, patch and pre-release identifiers in that order (Build metadata does not figure into precedence).</li>
+</ol>
+
+<p>
+Precedence is determined by the first difference when comparing each of these identifiers from left to right as follows: Major, minor, and patch versions are always compared numerically.
+</p>
+
+<p>
+Example: 1.0.0 &lt; 2.0.0 &lt; 2.1.0 &lt; 2.1.1.
+</p>
+
+<p>
+When major, minor, and patch are equal, a pre-release version has lower precedence than a normal version:
+</p>
+
+<p>
+Example: 1.0.0-alpha &lt; 1.0.0.
+</p>
+
+<p>
+Precedence for two pre-release versions with the same major, minor, and patch version MUST be determined by comparing each dot separated identifier from left to right until a difference is found as follows:
+Identifiers consisting of only digits are compared numerically.
+Identifiers with letters or hyphens are compared lexically in ASCII sort order.
+Numeric identifiers always have lower precedence than non-numeric identifiers.
+A larger set of pre-release fields has a higher precedence than a smaller set, if all of the preceding identifiers are equal.
+Example: 1.0.0-alpha &lt; 1.0.0-alpha.1 &lt; 1.0.0-alpha.beta &lt; 1.0.0-beta &lt; 1.0.0-beta.2 &lt; 1.0.0-beta.11 &lt; 1.0.0-rc.1 &lt; 1.0.0.
+</p>
+</div>
+</div>
+<div id="outline-container-orgcb5389d" class="outline-3">
+<h3 id="orgcb5389d"><span class="section-number-3">3.9.</span> Dependency Manifests</h3>
+</div>
+</div>
+<div id="outline-container-org93b1fc3" class="outline-2">
+<h2 id="org93b1fc3"><span class="section-number-2">4.</span> Examples</h2>
+<div class="outline-text-2" id="text-4">
+</div>
+<div id="outline-container-orgbf9685f" class="outline-3">
+<h3 id="orgbf9685f"><span class="section-number-3">4.1.</span> Major Changes</h3>
+<div class="outline-text-3" id="text-4-1">
+<p>
+Increment MAJOR when a change is commercially incompatible.
+</p>
+
+<p>
+Examples:
+</p>
+
+<ul class="org-ul">
+<li>change in price mechanism or charging basis</li>
+<li>change in liability model</li>
+<li>change in termination rights</li>
+<li>change in service scope that alters obligations materially</li>
+<li>change in acceptance criteria</li>
+<li>change in governance or decision rights</li>
+<li>change in a dependency version that breaks the signed commercial position</li>
+<li>removal or alteration of a mandatory schedule or referenced document in a way that changes meaning</li>
+</ul>
+
+<p>
+Rule of thumb:
+Would a reasonable party need formal approval, signature, or explicit re-acceptance?
+If yes, this is probably a MAJOR change.
+</p>
+</div>
+</div>
+<div id="outline-container-org55a040d" class="outline-3">
+<h3 id="org55a040d"><span class="section-number-3">4.2.</span> Minor Changes</h3>
+<div class="outline-text-3" id="text-4-2">
+<p>
+Increment MINOR when a change is backward compatible but substantively additive or clarifying.
+</p>
+
+<p>
+Examples:
+</p>
+
+<ul class="org-ul">
+<li>adding a new optional schedule</li>
+<li>adding detail that does not contradict existing obligations</li>
+<li>extending a catalogue where the mechanism for use already exists</li>
+<li>adding implementation guidance consistent with the signed position</li>
+<li>deprecating a process or clause for future use while preserving current validity</li>
+</ul>
+
+<p>
+Rule of thumb:
+Does the package gain capability or clarity without breaking the prior agreed position?
+</p>
+</div>
+</div>
+<div id="outline-container-org3b670ab" class="outline-3">
+<h3 id="org3b670ab"><span class="section-number-3">4.3.</span> Patch Changes</h3>
+<div class="outline-text-3" id="text-4-3">
+<p>
+Increment PATCH when a change is non-substantive and non-breaking.
+</p>
+
+<p>
+Examples:
+</p>
+
+<ul class="org-ul">
+<li>typo corrections</li>
+<li>formatting corrections</li>
+<li>cross-reference fixes</li>
+<li>correcting an obvious clerical error where meaning does not change</li>
+<li>metadata updates</li>
+<li>contact name updates where the role and mechanism remain unchanged</li>
+</ul>
+
+<p>
+Rule of thumb:
+Would both parties agree the commercial meaning is unchanged?
+</p>
+</div>
+</div>
+<div id="outline-container-org09b8e89" class="outline-3">
+<h3 id="org09b8e89"><span class="section-number-3">4.4.</span> Fundamental Purposes</h3>
+<div class="outline-text-3" id="text-4-4">
+<p>
+Example:
+</p>
+
+<p>
+Contract
+</p>
+
+<p>
+Fundamental Purpose:
+</p>
+
+<p>
+To define an enforceable agreement between parties.
+</p>
+
+<p>
+Report
+</p>
+
+<p>
+Fundamental Purpose:
+</p>
+
+<p>
+To communicate findings and recommendations.
+</p>
+
+<p>
+Procurement Pack
+</p>
+
+<p>
+Fundamental Purpose:
+</p>
+
+<p>
+To communicate requirements and facilitate supplier responses.
+</p>
+
+<p>
+The same textual change could be major in one artefact and patch-level in another because it affects the Fundamental Purpose differently.
+</p>
+</div>
+</div>
+</div>
+</div>
+<div id="postamble" class="status">
+<p class="date">Date: 11/01/2026</p>
+<p class="author">Author: David Mizon</p>
+<p class="date">Created: 2026-06-03 Wed 16:02</p>
+<p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
+</div>
+</body>
+</html>

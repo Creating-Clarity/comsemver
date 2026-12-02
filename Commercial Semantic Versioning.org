@@ -1,0 +1,192 @@
+#+TITLE: Commercial Semantic Versioning 
+#+AUTHOR: David Mizon
+#+EMAIL: david@creatingclarity.co.uk
+#+DATE: 11/01/2026
+    
+* Introduction
+A compatibility and dependency standard for commercial documents.
+
+We call this system “Semantic Versioning.” Under this scheme, version numbers and the way they change convey meaning about the underlying code and what has been modified from one version to the next.
+
+Reliability rather than compatibility as the core principle.
+Packages cannot be more reliable than their least reliable dependency.
+Assured Content as the thing being versioned.
+Fundamental Purpose as the equivalent of a public API.
+
+* Definitions
+
+- Controlled Artefact :: Either a Controlled Document or Controlled Package. 
+- Controlled Document :: A single document that is being managed under ComSemVer and assigned a unique ComSemVer version.
+- Controlled Package :: A collection of Controlled Documents assembled and managed as a single Controlled Artefact.
+- Major Version ::
+- Minor Version ::
+- Patch Version :: makes changes to any content within the Controlled Artefact that are not Assured Content.
+- Reliability State (RS) :: The state of a Controlled Artefact that indicates whether its Assured Content may reasonably be relied upon as an accurate representation of that version of the Controlled Artefact. The RS of a Controlled Artefact is expressed as being either:
+  - *Assured* - the Controlled Artefact has been subject to the Controlled Artefact's defined review and approval process. It indicates the Controlled Artefact as a stable representation of its Assured Content. Assured Controlled Artefacts are suitable for use as dependencies in other Controlled Artefacts, briefings, and decision-making processes. Any version 1.x.x or higher is deemed Assured.
+  - *Developmental* - the Controlled Artefact remains under development and may still be subject to drafting, approval, and agreement. Developmental Controlled Artefacts SHOULD NOT be relied upon as a dependency in further documents, briefings, or decision making processes. Any version 0.x.x is deemed Developmental.
+- Assured Content :: The content that materially supports the Fundamental Purpose of a Controlled Artefact.
+- Fundamental Purpose :: The defined purpose for which one or more parties creates a Controlled Artefact e.g. a contract, presentation deck, report, procurement pack.
+
+The key words “MUST”, “MUST NOT”, “REQUIRED”, “SHALL”, “SHALL NOT”, “SHOULD”, “SHOULD NOT”, “RECOMMENDED”, “MAY”, and “OPTIONAL” in this document are to be interpreted as described in RFC 2119.
+
+* Specification
+** Scope
+1. A normal version number can be applied to both a Controlled Document or a Controlled Package.
+2. Controlled Package versions operate independently of their constituent Controlled Documents' versions i.e. both a Controlled Package and its underlying Controlled Documents have their own scope-specific ComSemVer versions.
+3. A Controlled Document has no dependencies (all relevant source material is included in the document). It's ComSemVer scope is itself only.
+4. A Controlled Package's scope are all Controlled Documents that make up its Information Dependency Assurance (IDA).
+5. All Controlled Documents within a Controlled Package MUST be subject to ComSemVer version control. Documents already under exisiting version control e.g. Supplier internal versioning, should be assigned a separate ComSemVer version specific to the Controlled Package's scope.
+6. All Controlled Documents within a Controlled Package MUST be relevant to the Controlled Package's Fundamental Purpose.
+7. Once a Controlled Document version has been signed, approved, issued, or executed, its contents and the contents of any referenced, linked, appended, which construe its Document Dependency Manifest must not be altered. Any change must result in a new version identifier, even where the change is non-substantive.
+
+** Version Numbers
+1. A normal version number MUST take the form X.Y.Z-pre+meta where:
+   - "X" is the Major Version.
+   - "Y" is the Minor Version.
+   - "Z" is the Patch Version.
+   - "-" MUST be the defined separtor between the version number and pre-release tag.
+   - "pre" is the pre-release tag.
+   - "+" MUST be the defined separator between the pre-release tag and any metadata tags.
+   - "." MUST be used as the defined separator between version number, pre-release tags, and metadata items.
+2. X, Y, and Z MUST be non-negative integers
+3. X, Y, and Z MUST NOT contain leading zeroes.
+4. Each element in a version number MUST increase numerically. For instance: 1.9.0 -> 1.10.0 -> 1.11.0.
+   
+** Initialising ComSemVer Versions
+1. All Controlled Artefacts have MUST be given an initial version of 0.1.0. A Controlled Artefact SHOULD NOT be initialised with a Patch (0.0.1) or Major (1.0.0) version.
+2. Major version zero (0.y.z) is for initial development. Anything MAY change at any time. Assured Content SHOULD NOT be considered stable and shall have an RS of Developmental.
+3. Version 1.0.0 defines the initial stable version of a Controlled Artefact. Version 1.0.0 of a Controlled Aretefact MUST have an RS of Assured. The way in which the version number is incremented after this release is dependent on the development of and changes to the Assured Content of the Controlled Artefact.
+   
+** Changing Version Numbers
+1. Patch version Z (x.y.Z | x > 0) MUST be incremented if only backward compatible alterations are introduced but MUST NOT alter any Assured Content. A Patch change must not alter the RS of the Controlled Artefact. 
+2. Minor version Y (x.Y.z | x > 0)  MUST be incremented when backward compatible additions, modifications, deprecations, or removals are made to Assured Content without materially affecting the Fundamental Purpose of the Controlled Artefact. It MAY include patch level changes. Patch version MUST be reset to 0 when minor version is incremented. 
+3. Major version X (X.y.z | X > 0) MUST be incremented if changes materially affect the Fundamental Purpose of the Controlled Artefact or introduce commercially incompatible changes to its Assured Content. It MAY also include Minor and Patch level changes. Patch and Minor versions MUST be reset to 0 when major version is incremented.
+   
+** Governing Version Number Changes
+1. Users of ComSemVer MUST define and, where applicable, agree with any other parties, the approval and governance processes appropriate to the Fundamental Purpose of the Controlled Artefact. For the avoidance of doubt, ComSemVer does not define commercial, legal, technical, or organisational approval processes. ComSemVer is a semantic version numbering system that communicates the Reliability State and change significance of Controlled Artefacts.
+2. Patch version increments MAY be subject to operational or light touch processes appropriate to the Fundamental Purpose of the Controlled Artefact.
+3. Minor version increments SHOULD require approval and governance appropriate to the Fundamental Purpose of the Controlled Artefact. 
+4. Major version increments MUST be subject to the defined approval and governance process.
+
+** Pre-Release Identifiers
+1. A pre-release identifier MAY be used to highlight an additional status of a Controlled Artefact during its development and prior to the creation of a new version.
+2. A pre-release version MAY be denoted by appending a hyphen and a series of dot separated identifiers immediately following the patch version.
+3. Pre-release identifiers are intended to be for operational management of Controlled Artefacts andand MUST NOT be used to communicate change significance or precedence.
+4. Identifiers MUST comprise only ASCII alphanumerics and hyphens [0-9A-Za-z-].
+5. Identifiers MUST NOT be empty.
+6. Numeric identifiers MUST NOT include leading zeroes.
+7. Pre-release versions have a lower precedence than the associated normal version.
+8. A pre-release version indicates that the Controlled Artefact is undergoing change and SHOULD be treated as Developmental irrespective of the Reliability State of the associated normal version.
+9. Only the following pre-release identifiers are recognised in ComSemVer:
+   - draft/DRAFT :: the document is currently in draft and a new version hasn't been aproved.
+   - review/REVIEW :: ready for review by the approval and governance process appropriate to the Fundamental Purpose.
+   - approve/APPROVE ::  the Controlled Artefact has completed drafting and review and is ready for approval in accordance with the approval and governance process appropriate to its Fundamental Purpose.
+   - lock/LOCK ::  the Controlled Artefact is temporarily frozen and SHOULD NOT be altered while dependent Controlled Artefacts are being developed, reviewed, or aligned.
+
+** Metadata
+1. Controlled Artefact metadata MAY be denoted by appending a plus sign ("+") and a series of dot (".") separated identifiers immediately following the patch or pre-release version.
+2. Identifiers MUST comprise only ASCII alphanumerics and hyphens [0-9A-Za-z-].
+3. Identifiers MUST NOT be empty.
+4. Metadata MUST be ignored when determining version precedence. Thus two versions that differ only in the build metadata, have the same precedence. Examples: 1.0.0-alpha+001, 1.0.0+20130313144700, 1.0.0-beta+exp.sha.5114f85, 1.0.0+21AF26D3----117B344092BD.
+5. The following metadata items are available in ComSemVer:
+   - Date Code :: 202606031130
+   - ID :: OHFT ADV - a short code representing the party that has made the changes
+   - Commit ID :: if using Git
+
+
+** Precedence
+1. Precedence refers to how versions are compared to each other when ordered.
+2. Precedence MUST be calculated by separating the version into major, minor, patch and pre-release identifiers in that order (Build metadata does not figure into precedence).
+
+Precedence is determined by the first difference when comparing each of these identifiers from left to right as follows: Major, minor, and patch versions are always compared numerically.
+
+Example: 1.0.0 < 2.0.0 < 2.1.0 < 2.1.1.
+
+When major, minor, and patch are equal, a pre-release version has lower precedence than a normal version:
+
+Example: 1.0.0-alpha < 1.0.0.
+
+Precedence for two pre-release versions with the same major, minor, and patch version MUST be determined by comparing each dot separated identifier from left to right until a difference is found as follows:
+Identifiers consisting of only digits are compared numerically.
+Identifiers with letters or hyphens are compared lexically in ASCII sort order.
+Numeric identifiers always have lower precedence than non-numeric identifiers.
+A larger set of pre-release fields has a higher precedence than a smaller set, if all of the preceding identifiers are equal.
+Example: 1.0.0-alpha < 1.0.0-alpha.1 < 1.0.0-alpha.beta < 1.0.0-beta < 1.0.0-beta.2 < 1.0.0-beta.11 < 1.0.0-rc.1 < 1.0.0.
+
+** Dependency Manifests
+
+
+
+* Examples
+** Major Changes
+
+Increment MAJOR when a change is commercially incompatible.
+
+Examples:
+
+- change in price mechanism or charging basis
+- change in liability model
+- change in termination rights
+- change in service scope that alters obligations materially
+- change in acceptance criteria
+- change in governance or decision rights
+- change in a dependency version that breaks the signed commercial position
+- removal or alteration of a mandatory schedule or referenced document in a way that changes meaning
+
+Rule of thumb:
+Would a reasonable party need formal approval, signature, or explicit re-acceptance?
+If yes, this is probably a MAJOR change.
+
+** Minor Changes
+
+Increment MINOR when a change is backward compatible but substantively additive or clarifying.
+
+Examples:
+
+- adding a new optional schedule
+- adding detail that does not contradict existing obligations
+- extending a catalogue where the mechanism for use already exists
+- adding implementation guidance consistent with the signed position
+- deprecating a process or clause for future use while preserving current validity
+
+Rule of thumb:
+Does the package gain capability or clarity without breaking the prior agreed position?
+
+** Patch Changes
+
+Increment PATCH when a change is non-substantive and non-breaking.
+
+Examples:
+
+- typo corrections
+- formatting corrections
+- cross-reference fixes
+- correcting an obvious clerical error where meaning does not change
+- metadata updates
+- contact name updates where the role and mechanism remain unchanged
+
+Rule of thumb:
+Would both parties agree the commercial meaning is unchanged?
+
+** Fundamental Purposes
+Example:
+
+Contract
+
+Fundamental Purpose:
+
+To define an enforceable agreement between parties.
+
+Report
+
+Fundamental Purpose:
+
+To communicate findings and recommendations.
+
+Procurement Pack
+
+Fundamental Purpose:
+
+To communicate requirements and facilitate supplier responses.
+
+The same textual change could be major in one artefact and patch-level in another because it affects the Fundamental Purpose differently.
